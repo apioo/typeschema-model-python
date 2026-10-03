@@ -7,5 +7,6 @@ from .scalar_property_type import ScalarPropertyType
 # Represents a boolean true or false value.
 class BooleanPropertyType(ScalarPropertyType):
     type: Literal["boolean"] = Field(alias="type")
+    default: Optional[bool] = Field(default=None, alias="default")
 
 

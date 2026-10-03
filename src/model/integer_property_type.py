@@ -7,5 +7,6 @@ from .scalar_property_type import ScalarPropertyType
 # Represents a whole number without fractional components.
 class IntegerPropertyType(ScalarPropertyType):
     type: Literal["integer"] = Field(alias="type")
+    default: Optional[int] = Field(default=None, alias="default")
 
 

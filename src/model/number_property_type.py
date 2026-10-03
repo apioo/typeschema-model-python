@@ -7,5 +7,6 @@ from .scalar_property_type import ScalarPropertyType
 # Represents a numeric value, including floating-point and decimal numbers.
 class NumberPropertyType(ScalarPropertyType):
     type: Literal["number"] = Field(alias="type")
+    default: Optional[float] = Field(default=None, alias="default")
 
 
