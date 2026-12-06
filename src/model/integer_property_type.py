@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union
 from .scalar_property_type import ScalarPropertyType
 
 
-# Represents a whole number without fractional components.
+# A whole number without a fractional part.
 class IntegerPropertyType(ScalarPropertyType):
     type: Literal["integer"] = Field(alias="type")
     default: Optional[int] = Field(default=None, alias="default")

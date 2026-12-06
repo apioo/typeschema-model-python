@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union
 from .property_type import PropertyType
 
 
-# Represents a reference to a type defined in the global definitions dictionary.
+# A reference to a type which is defined under 'definitions', either in this document or in an imported one.
 class ReferencePropertyType(PropertyType):
     type: Literal["reference"] = Field(alias="type")
     target: Optional[str] = Field(default=None, alias="target")

@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union
 from .collection_property_type import CollectionPropertyType
 
 
-# Represents a property containing a list of items that share the same schema.
+# A property which holds an ordered list where all items have the same type.
 class ArrayPropertyType(CollectionPropertyType):
     type: Literal["array"] = Field(alias="type")
 

@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union
 from .scalar_property_type import ScalarPropertyType
 
 
-# Represents a numeric value, including floating-point and decimal numbers.
+# A number which can have a fractional part (floating-point or decimal).
 class NumberPropertyType(ScalarPropertyType):
     type: Literal["number"] = Field(alias="type")
     default: Optional[float] = Field(default=None, alias="default")

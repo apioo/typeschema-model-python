@@ -13,7 +13,7 @@ from .reference_property_type import ReferencePropertyType
 from .string_property_type import StringPropertyType
 
 
-# The abstract base type for properties that define inline collections (maps or arrays).
+# The abstract base type for map and array properties, which are declared directly at the property instead of as a separate definition.
 class CollectionPropertyType(PropertyType):
     schema_: Annotated[Union["AnyPropertyType", "ArrayPropertyType", "BooleanPropertyType", "GenericPropertyType", "IntegerPropertyType", "MapPropertyType", "NumberPropertyType", "ReferencePropertyType", "StringPropertyType"], Field(discriminator="type")] = Field(alias="schema")
 

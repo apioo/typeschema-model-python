@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union
 from .scalar_property_type import ScalarPropertyType
 
 
-# Represents a boolean true or false value.
+# A boolean value: true or false.
 class BooleanPropertyType(ScalarPropertyType):
     type: Literal["boolean"] = Field(alias="type")
     default: Optional[bool] = Field(default=None, alias="default")

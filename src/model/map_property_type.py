@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union
 from .collection_property_type import CollectionPropertyType
 
 
-# Represents a property containing a key-value map where all values share the same schema.
+# A property which holds a map (dictionary) with arbitrary string keys, where all values have the same type.
 class MapPropertyType(CollectionPropertyType):
     type: Literal["map"] = Field(alias="type")
 

@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union
 from .scalar_property_type import ScalarPropertyType
 
 
-# Represents a sequence of characters, with optional formatting rules.
+# A text value, optionally with a specific format.
 class StringPropertyType(ScalarPropertyType):
     type: Literal["string"] = Field(alias="type")
     default: Optional[str] = Field(default=None, alias="default")

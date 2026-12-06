@@ -14,7 +14,7 @@ from .reference_property_type import ReferencePropertyType
 from .string_property_type import StringPropertyType
 
 
-# The abstract base type for collection definitions that contain multiple elements of a uniform type.
+# The abstract base type for map and array definitions, which contain any number of values of the same type.
 class CollectionDefinitionType(DefinitionType):
     schema_: Annotated[Union["AnyPropertyType", "ArrayPropertyType", "BooleanPropertyType", "GenericPropertyType", "IntegerPropertyType", "MapPropertyType", "NumberPropertyType", "ReferencePropertyType", "StringPropertyType"], Field(discriminator="type")] = Field(alias="schema")
 

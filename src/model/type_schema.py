@@ -7,7 +7,7 @@ from .map_definition_type import MapDefinitionType
 from .struct_definition_type import StructDefinitionType
 
 
-# The root document object containing namespace imports, type definitions, and the root entry point.
+# The top-level object of a TypeSchema document. It contains the imports, the definitions and the name of the root definition.
 class TypeSchema(BaseModel):
     definitions: Dict[str, Annotated[Union["ArrayDefinitionType", "MapDefinitionType", "StructDefinitionType"], Field(discriminator="type")]] = Field(alias="definitions")
     import_: Optional[Dict[str, str]] = Field(default=None, alias="import")

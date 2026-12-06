@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union
 from .property_type import PropertyType
 
 
-# Represents a generic placeholder type that is resolved at runtime or via template arguments.
+# A placeholder for a type which is not fixed yet. The concrete type is chosen through the 'template' of a reference which points to the surrounding definition.
 class GenericPropertyType(PropertyType):
     type: Literal["generic"] = Field(alias="type")
     name: Optional[str] = Field(default=None, alias="name")
