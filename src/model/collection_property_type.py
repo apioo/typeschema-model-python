@@ -1,20 +1,25 @@
-from pydantic import BaseModel, Field, GetCoreSchemaHandler, Tag
-from pydantic_core import CoreSchema, core_schema
-from typing import Any, Dict, Generic, List, Optional, TypeVar, Annotated, Union, Literal
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Annotated, Union
+
+from pydantic import Field
+
 from .property_type import PropertyType
-from .any_property_type import AnyPropertyType
-from .array_property_type import ArrayPropertyType
-from .boolean_property_type import BooleanPropertyType
-from .generic_property_type import GenericPropertyType
-from .integer_property_type import IntegerPropertyType
-from .map_property_type import MapPropertyType
-from .number_property_type import NumberPropertyType
-from .reference_property_type import ReferencePropertyType
-from .string_property_type import StringPropertyType
+
+if TYPE_CHECKING:
+    from .any_property_type import AnyPropertyType
+    from .array_property_type import ArrayPropertyType
+    from .boolean_property_type import BooleanPropertyType
+    from .generic_property_type import GenericPropertyType
+    from .integer_property_type import IntegerPropertyType
+    from .map_property_type import MapPropertyType
+    from .number_property_type import NumberPropertyType
+    from .reference_property_type import ReferencePropertyType
+    from .string_property_type import StringPropertyType
 
 
 # The abstract base type for map and array properties, which are declared directly at the property instead of as a separate definition.
 class CollectionPropertyType(PropertyType):
-    schema_: Annotated[Union["AnyPropertyType", "ArrayPropertyType", "BooleanPropertyType", "GenericPropertyType", "IntegerPropertyType", "MapPropertyType", "NumberPropertyType", "ReferencePropertyType", "StringPropertyType"], Field(discriminator="type")] = Field(alias="schema")
-
-
+    schema_: Annotated[Union["AnyPropertyType", "ArrayPropertyType", "BooleanPropertyType", "GenericPropertyType", "IntegerPropertyType", "MapPropertyType", "NumberPropertyType", "ReferencePropertyType", "StringPropertyType"], Field(discriminator="type")] = Field(
+        alias="schema"
+    )
